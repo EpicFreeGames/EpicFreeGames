@@ -1,0 +1,29 @@
+{
+  "tasks": {
+    "check": "deno fmt --check && deno lint && deno check playwright.config.ts tests/dashboard.spec.ts",
+    "e2e": "deno run -A playwright test",
+    "e2e:browsers": "deno run -A playwright install"
+  },
+  "imports": {
+    "@playwright/test": "npm:@playwright/test@1.61.1",
+    "playwright": "npm:playwright@1.61.1"
+  },
+  "fmt": {
+    "include": [
+      "playwright.config.ts",
+      "tests/",
+      "assets/manifest.webmanifest",
+      "assets/push.js",
+      "assets/sw.js"
+    ]
+  },
+  "lint": {
+    "include": [
+      "playwright.config.ts",
+      "tests/",
+      "assets/push.js",
+      "assets/sw.js"
+    ]
+  },
+  "nodeModulesDir": "auto"
+}

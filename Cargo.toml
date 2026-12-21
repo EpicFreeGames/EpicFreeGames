@@ -1,0 +1,60 @@
+[package]
+name = "epicfreegames"
+version = "0.1.0"
+edition = "2024"
+default-run = "epicfreegames"
+
+[features]
+dev-tools = []
+
+[[bin]]
+name = "dev_idp"
+path = "src/bin/dev_idp.rs"
+required-features = ["dev-tools"]
+
+[[bin]]
+name = "generate-vapid-keys"
+path = "src/bin/generate_vapid_keys.rs"
+
+[dependencies]
+aes-gcm = "0.10"
+async-trait = "0.1"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive"] }
+ed25519-dalek = "2"
+opentelemetry = "0.32"
+opentelemetry-otlp = { version = "0.32", default-features = false, features = ["grpc-tonic", "metrics", "tls-webpki-roots", "trace"] }
+opentelemetry_sdk = "0.32"
+opentelemetry-semantic-conventions = "0.32"
+hkdf = "0.12"
+p256 = { version = "0.13", features = ["ecdh", "ecdsa"] }
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+sqlx = { version = "0.8", default-features = false, features = ["chrono", "derive", "macros", "migrate", "postgres", "runtime-tokio", "tls-rustls", "uuid"] }
+tokio = { version = "1", features = ["fs", "macros", "net", "rt-multi-thread", "signal", "time"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+topcoat = { version = "0.6.2", default-features = false, features = ["asset", "cookie", "htmx", "router", "serve", "tailwind", "view"] }
+tracing = "0.1"
+tracing-forest = "0.3"
+tracing-opentelemetry = "0.33"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+thiserror = "2"
+url = "2"
+uuid = { version = "1", features = ["v7"] }
+
+[dev-dependencies]
+opentelemetry_sdk = { version = "0.32", features = ["testing"] }
+tokio = { version = "1", features = ["test-util"] }
+
+[build-dependencies]
+topcoat = { version = "0.6.2", default-features = false, features = ["tailwind"] }
+
+[profile.dev]
+debug = true
+
+[profile.dev.package."*"]
+debug = false
